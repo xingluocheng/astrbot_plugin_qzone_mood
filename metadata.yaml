@@ -59,7 +59,7 @@ help: |-
         修复：首次安装时「自由发帖」不再立刻触发，要等满间隔
   1.0.0　首个版本：难过 / 断粮 / 充值 / 点单 / 自由发帖 五种触发，
         从表情包管理器取图，发送失败落本地 outbox
-version: 1.3.1
+version: 1.3.2
 author: 大肥鱼
 repo: https://github.com/xingluocheng/astrbot_plugin_qzone_mood
 astrbot_version: ">=4.17.0"
