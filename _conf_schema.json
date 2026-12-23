@@ -5,6 +5,12 @@
                     "default":  true,
                     "hint":  "关掉后所有自动发说说行为停止，指令也不生效。"
                 },
+    "allow_ids": {
+      "description": "额外允许叫她发说说的人",
+      "type": "string",
+      "hint": "主人以外的人，逗号分隔。这里的人可以用 /空间、/空间发、/空间测试，\n但断粮和充值的自动判断仍然只认主人。",
+      "default": ""
+    },
     "owner_ids":  {
                       "description":  "① 主人的 QQ（改成你自己的号）",
                       "type":  "string",
