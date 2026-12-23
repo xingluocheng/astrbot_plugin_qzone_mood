@@ -112,6 +112,17 @@ class QzoneMood(Star):
         except Exception:
             return False
 
+    def _allowed_ids(self) -> set[str]:
+        """主人之外，另外允许点单发说说的人。"""
+        return set(self._words("allow_ids"))
+
+    def _can_post(self, event: AstrMessageEvent) -> bool:
+        """能不能手动叫她发说说：主人 + allow_ids 里的熟人。"""
+        if self._is_owner(event):
+            return True
+        sender = str(event.get_sender_id() or "")
+        return bool(sender) and sender in self._allowed_ids()
+
     def _poster(self) -> Poster:
         return Poster(
             self.store,
@@ -482,8 +493,8 @@ class QzoneMood(Star):
     @filter.command("空间")
     async def cmd_space(self, event: AstrMessageEvent):
         """主人点名：让她按方向发一条说说。"""
-        if not self._is_owner(event):
-            yield event.plain_result("这条只有主人能叫本鲸发哦")
+        if not self._can_post(event):
+            yield event.plain_result("这条只有主人和熟人能叫本鲸发哦")
             return
         raw = (getattr(event, "message_str", "") or "").strip()
         hint = raw
@@ -515,8 +526,8 @@ class QzoneMood(Star):
     @filter.command("空间发")
     async def cmd_space_free(self, event: AstrMessageEvent):
         """让她立刻自由发挥一条。"""
-        if not self._is_owner(event):
-            yield event.plain_result("这条只有主人能叫本鲸发哦")
+        if not self._can_post(event):
+            yield event.plain_result("这条只有主人和熟人能叫本鲸发哦")
             return
         umo = getattr(event, "unified_msg_origin", None) or event.get_session_id()
         yield event.plain_result("本鲸想想发点什么…")
@@ -585,8 +596,8 @@ class QzoneMood(Star):
     @filter.command("空间测试")
     async def cmd_space_test(self, event: AstrMessageEvent):
         """只生成不发，验证模型与表情包链路。"""
-        if not self._is_owner(event):
-            yield event.plain_result("这条只有主人能用哦")
+        if not self._can_post(event):
+            yield event.plain_result("这条只有主人和熟人能用哦")
             return
         provider = self._provider()
         if provider is None:
