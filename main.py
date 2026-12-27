@@ -72,6 +72,11 @@ class QzoneMood(Star):
         self.plugin_data_dir = data_dir.parent
         self._inflight: set[str] = set()
 
+    async def initialize(self):
+        from .siblings import notice_once
+
+        notice_once(self.context)
+
     # ------------------------------------------------------------------ 配置
     def _cfg(self, key: str, default=None):
         fallback = DEFAULTS.get(key, default)
